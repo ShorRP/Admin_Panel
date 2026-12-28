@@ -64,5 +64,5 @@
   "relay": {
     "threshold": 600000
   },
-  "pluginVersion": "0.27.0"
+  "pluginVersion": "0.55.4"
 }

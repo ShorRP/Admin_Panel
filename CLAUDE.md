@@ -4,24 +4,22 @@ The Admin Panel is the web app Shor's staff use to administer Shor's Discord ser
 
 ## How we work
 
-The process lives in Matt Pocock's skills (`mattpocock/skills`). This file only adds what the skills can't know about this repo.
-
-Reach for these yourself:
+The process lives in Matt Pocock's skills (`mattpocock/skills`); this file adds only what they can't know about this repo. Reach for these yourself:
 
 - **tdd** for every behaviour change.
-- **diagnosing-bugs** for any bug that survives a first look: a tight loop that goes red on this bug comes before any theory.
+- **diagnosing-bugs** for any bug that survives a first look.
 - **domain-modeling** the moment a term is fuzzy, overloaded, or disagrees with `GLOSSARY.md`, and whenever a decision clears the ADR bar.
 - **code-review** against the originating ticket before any commit that closes one.
-- **groom-backlog** before your final report, when the session changed the repo or leaves loose ends, or once a burst of tracker writes is over: an issue created, edited, labelled, closed or re-parented, a PR opened or merged, work started on an issue. A hook reminds you after each write.
+- **groom-backlog** (`/agent-workflow:groom-backlog`) when its description says, once per burst of tracker writes.
 
-The orchestrating skills are run by the user. When you see the moment for one, suggest it in a single line, then carry on:
+The user runs the orchestrating skills: when you see the moment for one, suggest it in a single line, then carry on.
 
 - non-trivial change, not grilled yet → `/grill-with-docs`
 - grilled change too big for one session → `/to-spec`, then `/to-tickets`
 - effort too foggy to scope → `/wayfinder`
-- the answer lives in a teammate's head (the POs, the staff, loanspac) → `/to-questionnaire`
-- an epic of `ready-for-agent` and `skill:implement` sub-tickets, to deliver without Gilles, its `ready-for-human` ones walked through with him in guide sessions → `/deliver-epic <n>`
-- every `ready-for-agent` and `skill:implement` ticket of the backlog, to deliver without Gilles, one at a time in board order → `/deliver-backlog`
+- the answer lives in a teammate's head → `/to-questionnaire`
+- an epic of `ready-for-agent` and `skill:implement` sub-tickets, delivered without Gilles but for guide sessions on its `ready-for-human` ones → `/agent-workflow:deliver-epic <n>`
+- every such ticket of the backlog, without Gilles, one at a time in board order → `/agent-workflow:deliver-backlog`
 
 ## Language
 
@@ -33,14 +31,14 @@ The repository holds no comments, in any file that supports them, `.env.example`
 
 ## Facts and docs
 
-- **Facts apart from inferences.** Everything you write to docs, tickets or reports keeps verified facts, with their source (`file:line`, commit, URL and date, command output), visibly separate from inferences.
-- **Challenge with evidence.** When the code, the docs, `GLOSSARY.md`, an ADR and the user's request disagree, name the contradiction, quote both sides, and ask which one wins. Record the answer through domain-modeling.
-- **Agent decisions.** An agent running `deliver-epic` or `deliver-backlog` decides where this file or a skill says to ask Gilles: it applies the most acceptable option and records it under `Décisions de l'agent (à revoir par Gilles)` in the ticket and in the commit message, for Gilles to review; the docs' mark, `(decided by the agent on <date>, on #<n>, for Gilles to review)`, goes in a file of `.claude/rules/`, an ADR or `docs/`, never in this file.
-- **Unrecoverable why.** When nothing explains a decision or a fact the work needs, append it to `docs/agents/open-questions.md`, created with its first entry: the question, where it shows up, who is likely to know, what is blocked on it.
-- **Docs as you go.** Docs are updated the moment they become true, in the same change. This file holds only what every session needs, in its shortest form: a rule that matters only when touching some files goes to `.claude/rules/<area>.md`, scoped by `paths:`, a decision to an ADR, reference to `docs/` behind a pointer line, and a trial or a ticket trail to the commit message and the ticket. `GLOSSARY.md` is a glossary and nothing else; ADRs follow domain-modeling's bar. When docs contradict the code, fix them in the same change if it takes a few lines, otherwise list them in your report. A passage of this file or of `.claude/rules/` holds its rule, its why in one clause and a short source (`#n`, ADR, URL or commit); its measures and trials go to `docs/` or the commit message, and a moved passage keeps its agent decision mark.
-- **Always-loaded context.** `CLAUDE.md` and the rules with no `paths:` load into every session and every sub-agent: keep them together under 20,000 bytes and 200 lines, and each rule scoped by `paths:` under 15,000 bytes. A hook tells you, right after an edit, that the budget is passed and by how much; a set already over it must not grow. Move the surplus where **Docs as you go** says, never just cut it. Delete a rule only when the code or a test already says it.
-- **Scope.** Each diff stays inside its ticket. Problems you spot nearby are loose ends: groom-backlog files them as tickets.
-- **Gotchas.** When a session hits a trap the environment doesn't reveal, add one line to the rule of the area it concerns, `.claude/rules/<area>.md`, and under **Gotchas** only a trap of the machine or the tooling that no path scopes. Delete lines that stop being true.
+- **Facts apart from inferences.** Docs, tickets and reports keep verified facts, with their source (`file:line`, commit, URL and date, command output), visibly apart from inferences.
+- **Challenge with evidence.** When the code, the docs, `GLOSSARY.md`, an ADR and the user's request disagree, name the contradiction, quote both sides, ask which one wins, and record the answer through domain-modeling.
+- **Agent decisions.** A `deliver-epic` or `deliver-backlog` agent decides where you would ask Gilles, by the plugin's `deliver-epic/rules.md`, and records it under `Décisions de l'agent (à revoir par Gilles)` in the ticket and in the commit message; its mark in the docs never goes in this file.
+- **Unrecoverable why.** When nothing explains a decision or a fact the work needs, append it to `docs/agents/open-questions.md`, created with its first entry: the question, where it shows up, who is likely to know, what it blocks.
+- **Docs as you go.** Docs are updated the moment they become true, in the same change. This file holds only what every session needs, in its shortest form: a rule for some files goes to `.claude/rules/<area>.md`, scoped by `paths:`, a decision to an ADR, reference to `docs/` behind a pointer line, a trial or a ticket trail to the commit message and the ticket. A passage here or in `.claude/rules/` holds its rule, its why in one clause and a short source (`#n`, ADR, URL or commit); its measures go to `docs/`, and its agent decision mark moves with it. Docs that contradict the code are fixed in the same change if it takes a few lines, else listed in your report.
+- **Always-loaded context.** `CLAUDE.md` and the rules with no `paths:` load into every session and sub-agent: keep them under 20,000 bytes and 200 lines together, and each rule scoped by `paths:` under 15,000 bytes. A set already over it must not grow: move the surplus, never just cut it. Delete a rule only when the code or a test already says it.
+- **Scope.** Each diff stays inside its ticket; problems spotted nearby are loose ends for groom-backlog to file.
+- **Gotchas.** A trap the environment doesn't reveal gets one line in the rule of its area, `.claude/rules/<area>.md`, or under **Gotchas** when no path scopes it; delete lines that stop being true.
 
 ## Costs
 
@@ -87,7 +85,7 @@ Logs say only failures, and never carry a secret, a personal datum or what the s
 
 ## Security
 
-The lines here add to the **Security** stop of the plugin's `deliver-epic/rules.md`, under **Stops**, on which an agent running `deliver-epic` or `deliver-backlog` stops short of the action, and they hold outside a run too: an agent asks Gilles before it touches what they name. Here stay the project's own triggers, each with its source: none yet.
+The lines here add to the **Security** stop of the plugin's `deliver-epic/rules.md`, under **Stops**, on which an agent running `deliver-epic` or `deliver-backlog` stops short of the action, and they hold outside a run too: an agent asks Gilles before it touches what they name. Here stay the project's own triggers, each with its source:
 
 - **The session, OAuth2 and CSRF**: `.claude/rules/staff.md`.
 - **The application's permissions.** A new permission or privileged intent for the panel's Discord application, or a change to its role, is a stop for Gilles; it never holds Administrator (`.claude/rules/discord.md`, `docs/discord.md`).
@@ -142,7 +140,7 @@ A trap of one area sits in its rule under `.claude/rules/`, the hooks' in `claud
 
 ### Issue tracker
 
-Issues live as GitHub issues in `ShorRP/Admin_Panel`, on the org project board **Admin Panel**, driven by the `gh` CLI. See `docs/agents/issue-tracker.md` for the commands and for writing an issue in French.
+GitHub issues in `ShorRP/Admin_Panel`, driven by the `gh` CLI, on the project board https://github.com/orgs/ShorRP/projects/1. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
