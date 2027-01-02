@@ -35,7 +35,7 @@ test("each filter is read from its own parameter, a text trimmed", () => {
 })
 
 test.each([
-  ["a family that is none of the five", { family: "tickets-opened" }],
+  ["a family that is none of the six", { family: "tickets-opened" }],
   ["a repeated family", { family: ["tickets", "rules"] }],
   ["an empty action", { action: "" }],
   ["a blank action", { action: "   " }],

@@ -51,6 +51,8 @@ test.each([
   ["automatic-sanctions-member-kicked", "automatic-sanctions"],
   ["automatic-sanctions-account-banned", "automatic-sanctions"],
   ["game-servers-channel-renamed", "game-servers"],
+  ["reception-arrival-announced", "reception"],
+  ["reception-departure-announced", "reception"],
 ] as const)("the example %s is an event of the family %s", (name, family) => {
   expect(parse(name)).toMatchObject({ kind: "event", family })
 })

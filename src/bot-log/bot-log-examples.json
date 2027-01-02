@@ -215,5 +215,31 @@
         "inline": true
       }
     ]
+  },
+  "reception-arrival-announced": {
+    "title": "Accueil · Arrivée annoncée",
+    "color": 16777215,
+    "timestamp": "2026-11-06T09:30:00+00:00",
+    "footer": { "text": "Shor — journal du Bot" },
+    "fields": [
+      {
+        "name": "Membre",
+        "value": "<@1400000000000000001> (`1400000000000000001`)",
+        "inline": true
+      }
+    ]
+  },
+  "reception-departure-announced": {
+    "title": "Accueil · Départ annoncé",
+    "color": 16777215,
+    "timestamp": "2026-11-06T09:30:00+00:00",
+    "footer": { "text": "Shor — journal du Bot" },
+    "fields": [
+      {
+        "name": "Compte",
+        "value": "<@1400000000000000001> (`1400000000000000001`)",
+        "inline": true
+      }
+    ]
   }
 }

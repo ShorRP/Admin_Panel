@@ -283,6 +283,7 @@ test("the family pills come first, « Tout » current with no family chosen", 
       href: "/bot-log?family=automatic-sanctions",
       current: undefined,
     },
+    { text: "Accueil", href: "/bot-log?family=reception", current: undefined },
   ])
 })
 

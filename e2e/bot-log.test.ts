@@ -309,6 +309,7 @@ test("a family chosen in the pills keeps the lines of that family, in the addres
     "Tickets",
     "Serveurs de jeu",
     "Sanctions automatiques",
+    "Accueil",
   ])
   await expect(pills.getByRole("link", { name: "Tout" })).toHaveAttribute(
     "aria-current",
