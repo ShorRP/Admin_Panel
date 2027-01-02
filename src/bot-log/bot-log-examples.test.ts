@@ -9,6 +9,7 @@ const FAMILIES = [
   "Tickets",
   "Serveurs de jeu",
   "Sanctions automatiques",
+  "Accueil",
 ]
 
 const TITLE = /^([^·]+) · ([^·]+)$/

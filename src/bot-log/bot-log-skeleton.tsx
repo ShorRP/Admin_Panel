@@ -3,7 +3,15 @@ import { FILTER_FIELD_CLASSES } from "@/ui/filter-layout"
 import { LogSkeleton } from "@/ui/log-skeleton"
 import { Skeleton } from "@/ui/skeleton"
 
-const FAMILY_WIDTHS = ["w-13", "w-24", "w-20", "w-18", "w-30", "w-41"] as const
+const FAMILY_WIDTHS = [
+  "w-13",
+  "w-24",
+  "w-20",
+  "w-18",
+  "w-30",
+  "w-41",
+  "w-17",
+] as const
 
 const LABEL_WIDTHS = ["w-11", "w-12", "w-10", "w-9", "w-5", "w-6"] as const
 

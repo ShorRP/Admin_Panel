@@ -4,6 +4,7 @@ export const BOT_LOG_FAMILY_KEYS = [
   "tickets",
   "game-servers",
   "automatic-sanctions",
+  "reception",
 ] as const
 
 export type BotLogFamilyKey = (typeof BOT_LOG_FAMILY_KEYS)[number]
@@ -28,6 +29,10 @@ export const BOT_LOG_FAMILIES: Record<
   "automatic-sanctions": {
     label: "Sanctions automatiques",
     actions: ["Membre expulsé", "Compte banni"],
+  },
+  reception: {
+    label: "Accueil",
+    actions: ["Arrivée annoncée", "Départ annoncé"],
   },
 }
 

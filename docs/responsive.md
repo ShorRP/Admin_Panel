@@ -123,10 +123,10 @@ Delivered by #394, on the same log components as the audit log, so that its head
 
 Delivered by #396, on the same log components as the audit log and the game log (`.claude/rules/bot-log.md` says what the page reads and shows).
 
-- Its pills are the five families of the Bot's format, « Tout » first, wrapping onto as many lines as they need, 44 px high under `touch`. Its filters are « Action », « Compte », « Salon », « Texte », « Du » and « Au »: from `md` they share the inline form with `basis-44`, three to a row at 768 and 1,024 px; under `md` they fold behind « Filtres », a button as wide as the column, 44 px high, that opens a Sheet from the bottom with the six fields stacked, each 44 px high, and the filters set show as chips of 44 px under the button, the family excepted, which its pill says (`e2e/bot-log.test.ts`, `e2e/responsive.test.ts`).
+- Its pills are the six families of the Bot's format, « Tout » first, wrapping onto as many lines as they need, 44 px high under `touch`. Its filters are « Action », « Compte », « Salon », « Texte », « Du » and « Au »: from `md` they share the inline form with `basis-44`, three to a row at 768 and 1,024 px; under `md` they fold behind « Filtres », a button as wide as the column, 44 px high, that opens a Sheet from the bottom with the six fields stacked, each 44 px high, and the filters set show as chips of 44 px under the button, the family excepted, which its pill says (`e2e/bot-log.test.ts`, `e2e/responsive.test.ts`).
 - A line is the audit log's row: under `sm` its tile, its time and « Voir dans Discord » share a first line, its body under it across the whole width; from `sm`, four columns. Its body is the title, `Famille · Action`, then its fields on one line as `Nom : valeur · Nom : valeur`, wrapping anywhere, so that a reason of 300 characters or a raw title of 150 scrolls nothing sideways at 360 px. For a staff member who moderates, each account is a link inside that sentence, exempt from the 44 px as the audit log's account is.
 - At 768 px the rail stands at the left, 64 px wide, with the form inline and no « Filtres » button; at 1,024 px the sidebar, 252 px wide, with the six fields in the page's column (`e2e/bot-log.test.ts`).
-- The skeleton draws six pill bars, the six fields' bars and five rows, on the real row's grid (decided by the agent on 2026-11-06, on #396, for Gilles to review).
+- The skeleton draws seven pill bars, the six fields' bars and five rows, on the real row's grid (decided by the agent on 2026-11-06, on #396, for Gilles to review).
 
 ### `/records`
 

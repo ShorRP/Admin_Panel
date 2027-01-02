@@ -2,6 +2,7 @@ import { Fragment } from "react"
 import {
   BookOpenCheck,
   CircleHelp,
+  DoorOpen,
   Mic,
   Server,
   ShieldAlert,
@@ -46,6 +47,7 @@ const FAMILY_ICONS: Record<BotLogFamilyKey, LucideIcon> = {
   tickets: Ticket,
   "game-servers": Server,
   "automatic-sanctions": ShieldAlert,
+  reception: DoorOpen,
 }
 
 export function BotLog({
